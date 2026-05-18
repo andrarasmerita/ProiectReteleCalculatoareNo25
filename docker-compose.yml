@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  server_main:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: dns_server_main
+    ports:
+      - "5053:5053"
+    volumes:
+      - ./server_main:/app/server_main
+    working_dir: /app/server_main
+    command: python server_main.py
+    stdin_open: true
+    tty: true
+
+  server_secondary:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: dns_server_secondary
+    ports:
+      - "5054:5054"
+    volumes:
+      - ./server_secondary:/app/server_secondary
+    working_dir: /app/server_secondary
+    command: python server_secondary.py
+    stdin_open: true
+    tty: true
+    depends_on:
+      - server_main

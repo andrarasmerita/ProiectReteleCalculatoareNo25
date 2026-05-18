@@ -1,0 +1,2 @@
+example.com=93.184.216.34
+unknown.com=NOT_FOUND

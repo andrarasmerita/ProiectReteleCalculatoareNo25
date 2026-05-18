@@ -1,0 +1,3 @@
+google.com=8.8.8.8
+github.com=140.82.113.4
+stackoverflow.com=151.101.1.140example.com=93.184.216.34
